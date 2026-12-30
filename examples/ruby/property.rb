@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/habitaclia/property")
-uri.query = URI.encode_www_form('query' => 'https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm')
+uri.query = URI.encode_www_form('query' => 'https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

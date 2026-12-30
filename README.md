@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Habitaclia Scraper API by Piloterr – scrape Habitaclia data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=habitaclia-scraper"><img src="images/banner.png" alt="Habitaclia Scraper API by Piloterr – scrape Habitaclia data as JSON" width="100%"></a>
 </p>
 
 # Habitaclia Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Habitaclia Scraper API** lets you extract public data from Habitaclia as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Habitaclia Property API** — Read one Habitaclia home for sale, with price, size, rooms, features, and the seller.
-- **Habitaclia Search API** — Search Habitaclia homes for sale in Spain by place or listing URL, with price, size, rooms, and location.
+- **Habitaclia Property API** — Habitaclia property API: price, surface, rooms, year built, features, photos and agency of a home listing in Spain as JSON.
+- **Habitaclia Search API** — Search homes for sale on Habitaclia, Spain, by place or results URL: price, surface, rooms, location, photo and link.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Habitaclia Property API](#habitaclia-property-api) | `/v2/habitaclia/property` | 100 | Read one Habitaclia home for sale, with price, size, rooms, features, and the seller. |
-| [Habitaclia Search API](#habitaclia-search-api) | `/v2/habitaclia/search` | 100 | Search Habitaclia homes for sale in Spain by place or listing URL, with price, size, rooms, and location. |
+| [Habitaclia Property API](#habitaclia-property-api) | `/v2/habitaclia/property` | 100 | Habitaclia property API |
+| [Habitaclia Search API](#habitaclia-search-api) | `/v2/habitaclia/search` | 100 | Search homes for sale on Habitaclia, Spain, by place or results URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Habitaclia Property API
 
-Read one Habitaclia home for sale, with price, size, rooms, features, and the seller.
+Habitaclia property API: price, surface, rooms, year built, features, photos and agency of a home listing in Spain as JSON.
 
 `GET | POST https://api.piloterr.com/v2/habitaclia/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Habitaclia home for sale, with price, size, rooms, features, and the se
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Habitaclia property URL. |
+| `query` | string | ✅ | URL of a Habitaclia listing. Example: |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/habitaclia/property",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm",
+        "query": "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d",
     },
     timeout=120,
 )
@@ -83,29 +83,29 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 ```typescript
 type HabitacliaProperty = {
   id?: string;
-  url?: string;
   name?: string;
-  image?: string;
+  url?: string;
   price?: number;
-  images?: string[];
-  bedrooms?: number;
-  currency?: string;
-  features?: string[];
-  location?: string;
-  bathrooms?: number;
-  seller_url?: string;
-  surface_m2?: number;
-  year_built?: number;
-  description?: string;
-  postal_code?: string;
-  seller_name?: string;
-  transaction?: string;
   price_display?: string;
+  currency?: string;
+  location?: string;
+  postal_code?: string;
+  surface_m2?: number;
+  bedrooms?: number;
+  bathrooms?: number;
+  year_built?: number;
   property_type?: string;
+  transaction?: string;
+  description?: string;
+  image?: string;
+  images?: string[];
+  features?: string[];
+  seller_name?: string;
+  seller_url?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm",
+  "query": "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/habitaclia/property?${params}`, {
@@ -126,7 +126,7 @@ POST https://api.piloterr.com/v2/habitaclia/property
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm"}
+{"query": "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d"}
 ```
 </details>
 
@@ -135,63 +135,37 @@ Content-Type: application/json
 Example response from the API reference, abridged — real values depend on the page you scrape.
 
 ```json
-{
-  "id": "4190004382401",
-  "url": "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm",
-  "name": "Piso con terraza en venta en Sagrada Família",
-  "image": "https://static.fotocasa.es/images/ads/8cf5f687-e620-4cfd-adf6-74de60ec2ca5?rule=original",
-  "price": 615000,
-  "images": [
-    "https://static.fotocasa.es/images/ads/8cf5f687-e620-4cfd-adf6-74de60ec2ca5?rule=original"
-  ],
-  "bedrooms": 3,
-  "currency": "EUR",
-  "features": [
-    "Parking",
-    "Terraza"
-  ],
-  "location": "Sagrada Família, Barcelona Capital",
-  "bathrooms": 2,
-  "seller_url": "https://www.habitaclia.com/inmobiliaria/gestio-i-garantia/",
-  "surface_m2": 90,
-  "year_built": 1984,
-  "description": "Fantástica vivienda con garage incluido y vistas increíbles a la Sagrada Familia.",
-  "postal_code": "08025",
-  "seller_name": "example",
-  "transaction": "sale",
-  "price_display": "615.000 €",
-  "property_type": "piso"
-}
+"{\"id\":\"ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1\",\"name\":\"Piso con terraza en venta en Sagrada Família\",\"url\":\"https://www.habitaclia.com/comp…"
 ```
 
 ### Response fields
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `bedrooms` | integer |  |
-| `currency` | string |  |
-| `features` | string[] |  |
-| `location` | string |  |
-| `bathrooms` | integer |  |
-| `seller_url` | string |  |
-| `surface_m2` | integer |  |
-| `year_built` | integer |  |
-| `description` | string |  |
-| `postal_code` | string |  |
-| `seller_name` | string |  |
-| `transaction` | string |  |
-| `price_display` | string |  |
-| `property_type` | string |  |
+| `id` | string | Listing identifier. |
+| `name` | string | Listing title. |
+| `url` | string | Listing URL. |
+| `price` | number | Price in euros. |
+| `price_display` | string | Price formatted with the euro sign. |
+| `currency` | string | Currency code, EUR. |
+| `location` | string | Neighbourhood or town. |
+| `postal_code` | string | Postal code. |
+| `surface_m2` | number | Surface in square metres. |
+| `bedrooms` | number | Number of rooms. |
+| `bathrooms` | number | Number of bathrooms. |
+| `year_built` | number | Year of construction. |
+| `property_type` | string | Type of home, such as piso or casa. |
+| `transaction` | string | sale or rent. |
+| `description` | string | Text of the listing. |
+| `image` | string | Main photo URL. |
+| `images` | string[] | Photo URLs. |
+| `features` | string[] | Equipment and features, in Spanish. |
+| `seller_name` | string | Name of the seller. |
+| `seller_url` | string | Seller page on Habitaclia. |
 
 ## Habitaclia Search API
 
-Search Habitaclia homes for sale in Spain by place or listing URL, with price, size, rooms, and location.
+Search homes for sale on Habitaclia, Spain, by place or results URL: price, surface, rooms, location, photo and link.
 
 `GET | POST https://api.piloterr.com/v2/habitaclia/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -199,7 +173,7 @@ Search Habitaclia homes for sale in Spain by place or listing URL, with price, s
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Place keyword or a Habitaclia listing URL. |
+| `query` | string | ✅ | Place name, or URL of a habitaclia.com results page for homes for sale. |
 
 ### Python example
 
@@ -237,7 +211,7 @@ type HabitacliaSearch = {
     location?: string;
     bathrooms?: number;
     surface_m2?: number;
-    description?: string;
+    description?: unknown;
     seller_type?: string;
     price_display?: string;
     property_type?: string;
@@ -285,28 +259,44 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "4190004382401",
-      "url": "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm",
-      "name": "Piso en Sagrada Família. Fantástica vivienda en sagrada familia",
-      "image": "https://images.habimg.com/imgh/4190-4382401/fantastica-vivienda-en-sagrada-familia-barcelona_8cf5f687-e620-4cfd-adf6-74de60ec2ca5.jpg",
+      "id": "ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1",
+      "url": "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d",
+      "name": "Piso con terraza en venta en Eixample",
+      "image": "https://static.fotocasa.es/images/ads/8cf5f687-e620-4cfd-adf6-74de60ec2ca5?rule=web_370x277_ar",
       "price": 615000,
       "bedrooms": 3,
       "currency": "EUR",
-      "location": "Barcelona - Sagrada Família",
+      "location": "Barcelona Capital, Barcelona",
       "bathrooms": 2,
       "surface_m2": 90,
-      "description": "Fantástica vivienda con garage incluido y vistas increíbles a la Sagrada Familia. Zona muy comercial y bien comunicada por trans...",
+      "description": null,
       "seller_type": "professional",
       "price_display": "615.000 €",
       "property_type": "piso"
+    },
+    {
+      "id": "dc8e7eb8-de47-419a-ba36-44a964185e18",
+      "url": "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/dc8e7eb8-de47-419a-ba36-44a964185e18/d",
+      "name": "Bajo con ascensor en venta en Eixample",
+      "image": "https://static.fotocasa.es/images/ads/2a38d7d1-9913-4ebd-bf5e-cc67548ace11?rule=web_370x277_ar",
+      "price": 495000,
+      "bedrooms": 2,
+      "currency": "EUR",
+      "location": "Barcelona Capital, Barcelona",
+      "bathrooms": 3,
+      "surface_m2": 95,
+      "description": null,
+      "seller_type": "professional",
+      "price_display": "495.000 €",
+      "property_type": "bajo"
     }
   ],
   "pagination": {
-    "next": "https://www.habitaclia.com/viviendas-barcelona-1.htm",
+    "next": "https://www.habitaclia.com/comprar/viviendas/barcelona-provincia/barcelona-capital/s/2",
     "page": 1,
-    "per_page": 16,
-    "total_pages": 1041,
-    "total_results": 15603
+    "per_page": 32,
+    "total_pages": 480,
+    "total_results": 15358
   }
 }
 ```
@@ -315,7 +305,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, currency, location, surface_m2, bedrooms, bathrooms, image, property_type, seller_type, description. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -326,11 +316,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].location` | string |  |
 | `results[].bathrooms` | integer |  |
 | `results[].surface_m2` | integer |  |
-| `results[].description` | string |  |
+| `results[].description` | null |  |
 | `results[].seller_type` | string |  |
 | `results[].price_display` | string |  |
 | `results[].property_type` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -364,7 +354,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Habitaclia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Habitaclia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -380,11 +370,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/habitaclia/property` **100**, `/v2/habitaclia/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/habitaclia/property` **100**, `/v2/habitaclia/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper) for plans.
 
 ### What data does the Habitaclia API return?
 
-Each endpoint returns structured JSON: **Habitaclia Property** — `id`, `url`, `name`, `image`, `price`, `images`; **Habitaclia Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].image`, `results[].price`.
+Each endpoint returns structured JSON: **Habitaclia Property** — `id`, `name`, `url`, `price`, `price_display`, `currency`; **Habitaclia Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].image`, `results[].price`.
 
 ### Which languages are supported?
 
@@ -408,31 +398,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=habitaclia-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=habitaclia-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=habitaclia-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Habitaclia is a trademark of its respective owner. This repository is not affiliated with or endorsed by Habitaclia. Examples are released under the MIT license.</sub>

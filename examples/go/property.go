@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.habitaclia.com/comprar-piso-fantastica_vivienda_en_sagrada_familia_sagrada_familia-barcelona-i4190004382401.htm")
+	params.Set("query", "https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/ec389da5-f48f-4f2a-a4f2-1c7ef375e4f1/d")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/habitaclia/property?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
